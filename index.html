@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Presentation - Arslan Nazarov</title>
+</head>
+<body style="background-color: #f4f7f6; margin: 0; padding: 20px; font-family: 'Segoe UI', Tahoma, sans-serif;">
+
+    <!-- 1. Презентация Canva -->
+    <div style="position: relative; width: 100%; height: 0; padding-top: 56.25%; box-shadow: 0 2px 15px rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; background: #fff;">
+      <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;"
+        src="https://canva.com" allowfullscreen="allowfullscreen">
+      </iframe>
+    </div>
+
+    <div style="text-align: right; margin-top: 10px;">
+      <a href="https://canva.com" target="_blank" rel="noopener" style="color: #666; text-decoration: none; font-size: 14px;">View on Canva</a>
+    </div>
+
+    <!-- 2. Кнопка озвучки ElevenLabs -->
+    <div style="text-align: center; margin-top: 40px;">
+      
+      <!-- Ссылка на твой файл из Catbox -->
+      <audio id="elevenVoice">
+        <source src="https://files.catbox.moe/6898kt.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <!-- Кнопка управления -->
+      <button id="voiceBtn" onclick="handleVoice()" style="
+        background-color: #111827; 
+        color: white; 
+        border: none; 
+        padding: 18px 40px; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+        ▶ PLAY ENGLISH VOICE-OVER
+      </button>
+    </div>
+
+    <script>
+      const audioFile = document.getElementById("elevenVoice");
+      const actionBtn = document.getElementById("voiceBtn");
+
+      function handleVoice() {
+        if (audioFile.paused) {
+          audioFile.play();
+          actionBtn.innerHTML = "⏸ PAUSE VOICE-OVER";
+          actionBtn.style.backgroundColor = "#4F46E5"; // Меняет цвет на синий при игре
+          actionBtn.style.transform = "scale(1.05)";
+        } else {
+          audioFile.pause();
+          actionBtn.innerHTML = "▶ PLAY ENGLISH VOICE-OVER";
+          actionBtn.style.backgroundColor = "#111827"; // Возвращается в черный
+          actionBtn.style.transform = "scale(1)";
+        }
+      }
+      
+      // Автоматический возврат кнопки в режим Play, когда звук закончится
+      audioFile.onended = function() {
+          actionBtn.innerHTML = "▶ PLAY ENGLISH VOICE-OVER";
+          actionBtn.style.backgroundColor = "#111827";
+          actionBtn.style.transform = "scale(1)";
+      };
+    </script>
+
+</body>
+</html>
